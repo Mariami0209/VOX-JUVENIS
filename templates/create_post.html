@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- პოსტის დამატების ფორმა -->
+        <div class="card shadow-lg p-4 bg-light text-dark border-0 mb-4">
+            <h2 class="text-center mb-4 text-primary">✍️ შენი ხმა აქ იწყება</h2>
+            <p class="text-center text-muted mb-4">
+                გაუზიარე სხვებს შენი აზრი, ისტორია ან იდეა. შენი სიტყვები შეიძლება გახდეს სხვისი შთაგონება.
+            </p>
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <!-- სათაური -->
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label fw-bold") }}
+                    {{ form.title(class="form-control", placeholder="მაგ: რატომ არის ახალგაზრდების ხმა მნიშვნელოვანი?") }}
+                </div>
+
+                <!-- ტექსტი -->
+                <div class="mb-3">
+                    {{ form.content.label(class="form-label fw-bold") }}
+                    {{ form.content(class="form-control", rows="6", placeholder="დაწერე შენი ისტორია, აზრი ან გამოცდილება...") }}
+                </div>
+
+                <!-- სურათის URL -->
+                <div class="mb-3">
+                    {{ form.image_url.label(class="form-label fw-bold") }}
+                    {{ form.image_url(class="form-control", placeholder="პოსტის სურათის URL") }}
+                </div>
+
+                <!-- გაგზავნა -->
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-success btn-lg") }}
+                </div>
+            </form>
+        </div>
+
+        <!-- მაგალითის პოსტები -->
+        <h3 class="text-center mb-3 text-purple">💡 პოსტის მაგალითები</h3>
+
+        <!-- მაგალითი პოსტი 1 -->
+        <div class="card mb-3 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Motivation 1">
+            <div class="card-body">
+                <h5 class="card-title">მიზნის მიღწევა</h5>
+                <p class="card-text">"ყოველ პატარა ნაბიჯს ახლოს მივყავართ მიზანთან. არასოდეს დანებდე!"</p>
+            </div>
+        </div>
+
+        <!-- მაგალითი პოსტი 2 -->
+        <div class="card mb-3 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Motivation 2">
+            <div class="card-body">
+                <h5 class="card-title">ახალი იდეები</h5>
+                <p class="card-text">"მხოლოდ მოქმედებით შეგიძლია ახალი შესაძლებლობები შექმნა."</p>
+            </div>
+        </div>
+
+        <!-- მაგალითი პოსტი 3 -->
+        <div class="card mb-3 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="Motivation 3">
+            <div class="card-body">
+                <h5 class="card-title">შეხვედრა საკუთარ თავთან</h5>
+                <p class="card-text">"საკუთარი ხმა მნიშვნელოვანია, გააზიარე შენი აზრი და შთააგონე სხვები!"</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

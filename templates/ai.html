@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">🤖 VOX JUVENIS AI Chat</h2>
+<p style="text-align:center;">დაწერე კითხვა და ჩვენი AI გიპასუხებს 💜</p>
+
+<div id="chat-box" style="
+    background: rgba(255,255,255,0.12);
+    padding:15px;
+    border-radius:12px;
+    height:320px;
+    overflow-y:auto;
+    margin-bottom:15px;
+"></div>
+
+<input type="text" id="user-input" placeholder="დაწერე კითხვა..." class="input-field" style="width:70%;">
+<button onclick="sendMessage()" class="btn">გაგზავნა</button>
+
+<script>
+function getAIResponse(message) {
+    message = message.toLowerCase();
+
+    if (message.includes("როგორ ხარ")) {
+        return "კარგად ვარ 😊 მადლობა რომ მკითხე!";
+    }
+    if (message.includes("რას საქმიანობ")) {
+        return "მე ვარ VOX JUVENIS-ის AI 🤖 და ვეხმარები ადამიანებს!";
+    }
+    if (message.includes("ვინ ხარ")) {
+        return "მე ვარ ხელოვნური ინტელექტი, შექმნილი ახალგაზრდების დასახმარებლად 💜";
+    }
+    if (message.includes("რა არის vox juvenis")) {
+        return "VOX JUVENIS ნიშნავს „ახალგაზრდების ხმას“ — ადგილი იდეებისთვის და თავისუფალი აზრისთვის ✨";
+    }
+    if (message.includes("მადლობა")) {
+        return "ყოველთვის სიამოვნებით 💜";
+    }
+    if (message.includes("გამარჯობა") || message.includes("ჰაი")) {
+        return "გამარჯობა! 😊 რით შემიძლია დაგეხმარო?";
+    }
+    if (message.includes("დახმარება")) {
+        return "მკითხე რაც გინდა — იდეები, სწავლა, პროექტები, მოტივაცია 🚀";
+    }
+
+    // Default პასუხი
+    return "საინტერესო კითხვაა 🤔 შეგიძლია ცოტა სხვანაირად დამისვა?";
+}
+
+function sendMessage() {
+    const input = document.getElementById("user-input");
+    const chatBox = document.getElementById("chat-box");
+    const userText = input.value.trim();
+
+    if (userText === "") return;
+
+    // User message
+    const userMsg = document.createElement("p");
+    userMsg.innerHTML = "<strong>თქვენ:</strong> " + userText;
+    chatBox.appendChild(userMsg);
+
+    // AI response
+    const aiMsg = document.createElement("p");
+    aiMsg.innerHTML = "<strong>AI:</strong> " + getAIResponse(userText);
+    aiMsg.style.color = "#d1b3ff";
+    chatBox.appendChild(aiMsg);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Enter ღილაკით გაგზავნა
+document.getElementById("user-input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+{% endblock %}

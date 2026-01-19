@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row mb-5">
+    {% for img in hero_images %}
+    <div class="col-md-4">
+        <img src="{{ img }}" class="img-fluid rounded shadow">
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="text-white text-center mb-4">ახალგაზრდების ისტორიები</h2>
+
+{% for post in posts %}
+<div class="card post-card mb-4">
+    <img src="{{ post.image_url }}" class="card-img-top">
+    <div class="card-body">
+        <h4>{{ post.title }}</h4>
+        <p>{{ post.content }}</p>
+        <small>ავტორი: {{ post.author.username }}</small>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
